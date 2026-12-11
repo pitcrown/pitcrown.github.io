@@ -37,8 +37,28 @@ a:focus-visible { outline: 2px solid #ffc994; outline-offset: 4px; border-radius
 }
 
 main { padding-bottom: 3rem; }
-article { padding-block: 2rem; scroll-margin-top: 1rem; }
-article + article { border-top: 1px solid #4a4036; }
+article { padding-block: 2rem; }
+
+@supports selector(main:has(:target)) {
+    main:not(:has(.language-anchor:target)) > article:not([lang="en"]),
+    main:has(.language-anchor:target) > article:not(:has(.language-anchor:target)) {
+        display: none;
+    }
+
+    /* Keep the language navigation in view when following a language link. */
+    .language-anchor { position: absolute; top: 0; }
+
+    body:not(:has(.language-anchor:target)) a[href="#en"],
+    body:has(#en:target) a[href="#en"],
+    body:has(#zh-Hans:target) a[href="#zh-Hans"],
+    body:has(#zh-Hant:target) a[href="#zh-Hant"],
+    body:has(#ja:target) a[href="#ja"] {
+        color: inherit;
+        font-weight: 650;
+        text-decoration-thickness: .14em;
+    }
+}
+
 h1, h2 { line-height: 1.25; }
 h1 { margin-block: .25rem 1rem; font-size: clamp(1.7rem, 5vw, 2.4rem); }
 h2 { margin-block: 1.5rem .35rem; font-size: 1.15rem; }
