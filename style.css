@@ -22,12 +22,9 @@ nav {
     row-gap: .5rem;
 }
 
-nav + nav { margin-top: .85rem; }
-
 a { color: #ffba77; text-underline-offset: .2em; overflow-wrap: anywhere; }
 a:hover { color: #ffe0b5; }
 a:focus-visible { outline: 2px solid #ffc994; outline-offset: 4px; border-radius: 2px; }
-[aria-current="page"] { color: inherit; font-weight: 650; }
 
 .brand {
     display: block;
